@@ -89,11 +89,11 @@ async def anons_markup(
     )
 
     if receiver_id in ADMIN_IDS:
-        if not sender.is_sub:
-            to_subscriber = InlineKeyboardButton(
-                text="Выдать подписку 💸", callback_data=f"subscriber_{sender_id}"
+        text = "Отнять подписку 🚫" if sender.is_sub else "Выдать подписку 💸"
+        subscribe = InlineKeyboardButton(
+                text=text,callback_data=f"subscribe_{sender_id}_{receiver_id}_{anonymous_message_id}"
             )
-            builder.row(to_subscriber)
+        builder.row(subscribe)
 
     return builder.as_markup()
 

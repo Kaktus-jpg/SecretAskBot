@@ -5,6 +5,7 @@ from aiogram.filters import CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 from aiogram.utils.payload import decode_payload
+from aiogram.enums import ParseMode
 
 from bot.database import (
     get_user,
@@ -78,15 +79,19 @@ async def get_anon_mes(message: Message, state: FSMContext, bot: Bot):
             pass
 
     if receiver.is_sub:
+        user = message.from_user
+        
         text = receive_sub_message_text.format(
-            user_id=message.from_user.id, name=message.from_user.first_name
+            user_id=user.id, name=user.first_name, username=f'@{usname}' if (usname := user.username) else '—'
         )
     else:
         text = receive_message_text
+    
     delivered_message = await send_anonymous_message(
         bot=bot,
         target_chat_id=receiver_id,
         source_message=message,
+        parse_mode=ParseMode.HTML,
         reply_markup=None,
         header_text=text,
     )

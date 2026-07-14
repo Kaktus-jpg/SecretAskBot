@@ -5,6 +5,7 @@ from bot.misc.texts import (
     already_subscription_text,
     anonym_send_text,
     answer_text,
+    decrease_to_sub_text,
     get_subscription_text,
     help_cmd_text,
     increase_to_sub_text,

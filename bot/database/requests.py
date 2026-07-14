@@ -12,8 +12,8 @@ logger = logging.getLogger(__name__)
 
 def set_user(
     user_id: int,
-    first_name: str,
     username: str | None,
+    first_name: str,
     second_name: str | None,
     is_sub: bool = False,
 ) -> None:
@@ -22,9 +22,9 @@ def set_user(
     if not user:
         user = User.create(
             user_id=user_id,
+            username=username,
             first_name=first_name,
             second_name=second_name,
-            username=username,
             is_sub=is_sub,
         )
         user.save()

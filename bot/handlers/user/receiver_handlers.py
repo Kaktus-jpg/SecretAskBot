@@ -3,6 +3,7 @@ import asyncio
 from aiogram import Bot, F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
+from aiogram.enums import ParseMode
 
 from bot.database.requests import (
     close_anonymous_message,
@@ -122,9 +123,10 @@ async def get_answer(
     )
 
     if sender_user.is_sub:
+        user = message.from_user
+        
         text = receive_sub_message_text.format(
-            user_id=message.from_user.id,
-            name=message.from_user.first_name,
+            user_id=user.id, name=user.first_name, username=f'@{usname}' if (usname := user.username) else '—'
         )
     else:
         text = receive_message_text
@@ -137,6 +139,7 @@ async def get_answer(
         bot=bot,
         target_chat_id=sender_id,
         source_message=message,
+        parse_mode=ParseMode.HTML,
         reply_markup=None,
         header_text=text,
     )

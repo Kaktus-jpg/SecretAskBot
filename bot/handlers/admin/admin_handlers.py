@@ -1,4 +1,5 @@
 import asyncio
+import logging
 
 from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramBadRequest
@@ -7,8 +8,9 @@ from aiogram.types import CallbackQuery, Message
 from pydantic import ValidationError
 
 from bot.database import get_user, get_payment, Payment
-from bot.keyboards import main_menu, get_sub
+from bot.keyboards import main_menu, get_sub, anons_markup
 from bot.misc import (
+    decrease_to_sub_text,
     increase_to_sub_text,
     no_args_refund_text,
     already_refunded_text,
@@ -29,19 +31,22 @@ class AdminFilter(Filter):
         return event.from_user is not None and event.from_user.id in ADMIN_IDS
 
 
-@admin.callback_query(AdminFilter(), F.data.startswith("subscriber_"))
-async def increase(callback: CallbackQuery, bot: Bot):
-    sub_id = int(callback.data.removeprefix("subscriber_"))
-    sub = await asyncio.to_thread(get_user, sub_id)
+@admin.callback_query(AdminFilter(), F.data.startswith("subscribe_"))
+async def increase_or_decrease(callback: CallbackQuery, bot: Bot):
+    sub_id, receiver_id, anonymous_message_id = map(int, callback.data.split('_')[1:4])
+    
+    sub = await asyncio.to_thread(get_user, int(sub_id))
+    sub.is_sub = not sub.is_sub
+    sub.save()
     if sub.is_sub:
-        await callback.answer(f"{sub.first_name} уже подписчик!")
-    else:
-        sub.is_sub = True
-        sub.save()
         await callback.answer(
-            f"{sub.first_name} теперь подписчик!\nСообщение ему отправлено"
+            f"{sub.first_name} теперь подписчик!\nСообщение ему отправлено",show_alert=True
         )
         await bot.send_message(sub_id, increase_to_sub_text)
+    else:
+        await callback.answer(f"{sub.first_name} больше не подписчик!\nСообщение ему отправлено", show_alert=True)
+        await bot.send_message(sub_id, decrease_to_sub_text)
+    await callback.message.edit_reply_markup(reply_markup=await anons_markup(receiver_id=receiver_id, sender_id=sub_id, anonymous_message_id=anonymous_message_id))
 
 
 @admin.message(AdminFilter(), Command("admin_refund"))

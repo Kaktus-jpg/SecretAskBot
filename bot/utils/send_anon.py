@@ -1,6 +1,7 @@
 from aiogram import Bot
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import InlineKeyboardMarkup, Message
+from aiogram.enums import ParseMode
 
 from bot.misc import message_not_sent_text
 
@@ -9,6 +10,7 @@ async def send_anonymous_message(
     bot: Bot,
     target_chat_id: int,
     source_message: Message,
+    parse_mode: ParseMode,
     reply_markup: InlineKeyboardMarkup | None = None,
     header_text: str | None = None,
 ) -> Message | None:
@@ -21,7 +23,7 @@ async def send_anonymous_message(
             else source_message.text
         )
         action_message = await bot.send_message(
-            chat_id=target_chat_id, text=text, reply_markup=reply_markup
+            chat_id=target_chat_id, text=text, reply_markup=reply_markup, parse_mode=parse_mode
         )
         return action_message
 
@@ -36,6 +38,7 @@ async def send_anonymous_message(
             photo=source_message.photo[-1].file_id,
             caption=caption,
             reply_markup=reply_markup,
+            parse_mode=parse_mode
         )
         return action_message
 
@@ -50,6 +53,7 @@ async def send_anonymous_message(
             video=source_message.video.file_id,
             caption=caption,
             reply_markup=reply_markup,
+            parse_mode=parse_mode
         )
         return action_message
 
@@ -61,7 +65,7 @@ async def send_anonymous_message(
             )
             if header_text:
                 action_message = await bot.send_message(
-                    chat_id=target_chat_id, text=header_text, reply_markup=reply_markup
+                    chat_id=target_chat_id, text=header_text, reply_markup=reply_markup, parse_mode=parse_mode
                 )
                 return action_message
 
@@ -82,6 +86,7 @@ async def send_anonymous_message(
             document=source_message.document.file_id,
             caption=caption,
             reply_markup=reply_markup,
+            parse_mode=parse_mode
         )
         return action_message
 
@@ -97,6 +102,7 @@ async def send_anonymous_message(
                 voice=source_message.voice.file_id,
                 caption=caption,
                 reply_markup=reply_markup,
+                parse_mode=parse_mode
             )
         except TelegramBadRequest:
             await source_message.answer(message_not_sent_text)
@@ -114,6 +120,7 @@ async def send_anonymous_message(
             audio=source_message.audio.file_id,
             caption=caption,
             reply_markup=reply_markup,
+            parse_mode=parse_mode
         )
         return action_message
 
@@ -128,6 +135,7 @@ async def send_anonymous_message(
             animation=source_message.animation.file_id,
             caption=caption,
             reply_markup=reply_markup,
+            parse_mode=parse_mode
         )
         return action_message
 
@@ -138,7 +146,7 @@ async def send_anonymous_message(
         )
         if header_text:
             action_message = await bot.send_message(
-                chat_id=target_chat_id, text=header_text, reply_markup=reply_markup
+                chat_id=target_chat_id, text=header_text, reply_markup=reply_markup, parse_mode=parse_mode
             )
             return action_message
 
@@ -152,7 +160,7 @@ async def send_anonymous_message(
             f"{source_message.contact.phone_number}"
         )
         action_message = await bot.send_message(
-            chat_id=target_chat_id, text=text, reply_markup=reply_markup
+            chat_id=target_chat_id, text=text, reply_markup=reply_markup, parse_mode=parse_mode
         )
         return action_message
 
@@ -168,6 +176,7 @@ async def send_anonymous_message(
                 chat_id=target_chat_id,
                 text=header_text,
                 reply_markup=reply_markup,
+                parse_mode=parse_mode
             )
             return action_message
 
@@ -184,5 +193,6 @@ async def send_anonymous_message(
             else unsupported_type
         ),
         reply_markup=reply_markup,
+        parse_mode=parse_mode
     )
     return action_message

@@ -1,15 +1,12 @@
 import asyncio
 import logging
 
-# import redis.asyncio as aioredis
+import redis.asyncio as aioredis
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-
-# from aiogram.fsm.storage.base import DefaultKeyBuilder
-from aiogram.fsm.storage.memory import MemoryStorage
-
-# from aiogram.fsm.storage.redis import RedisStorage
+from aiogram.fsm.storage.base import DefaultKeyBuilder
+from aiogram.fsm.storage.redis import RedisStorage
 
 from bot import (
     BOT_TOKEN,
@@ -33,12 +30,11 @@ logger = logging.getLogger(__name__)
 
 
 async def main() -> None:
-    # redis = aioredis.from_url("redis://localhost:6379/0", decode_responses=True)
-    # storage = RedisStorage(
-    #     redis=redis,
-    #     key_builder=DefaultKeyBuilder(with_destiny=True),
-    # )
-    storage = MemoryStorage()
+    redis = aioredis.from_url("redis://localhost:6379/0", decode_responses=True)
+    storage = RedisStorage(
+        redis=redis,
+        key_builder=DefaultKeyBuilder(with_destiny=True),
+    )
     bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher(storage=storage)
     dp.include_routers(anons, receiver, user, admin, sub)
