@@ -272,7 +272,7 @@ uv add tzdata
 Бесплатный вариант — GitHub Pages:
 
 ```text
-https://YOUR_GITHUB_USERNAME.github.io/secretask-privacy/
+https://kaktus-jpg.github.io/SecretAskBot/
 ```
 
 Политика должна честно описывать:
