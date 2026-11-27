@@ -1,5 +1,5 @@
 from bot.misc.config import admin_texts, commands
-from bot.misc.settings import ADMIN_IDS, BOT_TOKEN
+from bot.misc.settings import ADMIN_IDS, BOT_TOKEN, REDIS_URL
 from bot.misc.texts import (
     already_refunded_text,
     already_subscription_text,

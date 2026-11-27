@@ -1,14 +1,7 @@
-import logging
 from datetime import datetime, timedelta
 from typing import Dict, Iterable
 
 from bot.database.models import AnonymousMessage, Payment, User
-
-logging.basicConfig(
-    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(name)s - %(message)s"
-)
-logger = logging.getLogger(__name__)
-
 
 def set_user(
     user_id: int,

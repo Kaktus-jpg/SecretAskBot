@@ -696,4 +696,8 @@ $RECYCLE.BIN/
 *.msp
 
 # Windows shortcuts
+<<<<<<< HEAD
 *.lnk
+=======
+*.lnk
+>>>>>>> FETCH_HEAD
